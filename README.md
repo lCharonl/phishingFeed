@@ -24,17 +24,17 @@ The output answers questions like:
 
 <!-- BEGIN AUTO-KPI -->
 
-Numbers from the latest run committed in `output/` (run on **2026-12-10**, default parameters: `--min-consensus 1 --fp-threshold 10000`).
+Numbers from the latest run committed in `output/` (run on **2026-12-11**, default parameters: `--min-consensus 1 --fp-threshold 10000`).
 
 ### Volume
 
 | Metric | Value |
 |---|---:|
 | Sources monitored | **20** |
-| Unique IOCs aggregated | **613,637** |
-| Entries in `consolidated.hosts` | **613,604** |
+| Unique IOCs aggregated | **614,697** |
+| Entries in `consolidated.hosts` | **614,664** |
 | Strict false positives excluded (Tranco top 10,000 + whitelist) | **33** |
-| FP review candidates reported (any Tranco rank) | **1,782** |
+| FP review candidates reported (any Tranco rank) | **1,773** |
 
 ### Consensus distribution
 
@@ -42,10 +42,10 @@ How many sources independently report each IOC. Most threats are seen by a singl
 
 | Reported by | IOCs | Share | Cumulative if `--min-consensus = N` |
 |---|---:|---:|---:|
-| 1 source | 475,380 | 77.5 % | 613,637 (N=1) |
-| 2 sources | 97,044 | 15.8 % | **138,257 (N=2)** |
-| 3 sources | 41,200 | 6.7 % | **41,213 (N=3)** |
-| 4 sources | 12 | 0.0 % | **13 (N=4)** |
+| 1 source | 476,363 | 77.5 % | 614,697 (N=1) |
+| 2 sources | 97,640 | 15.9 % | **138,334 (N=2)** |
+| 3 sources | 40,680 | 6.6 % | **40,694 (N=3)** |
+| 4 sources | 13 | 0.0 % | **14 (N=4)** |
 | 5 sources | 1 | 0.0 % | **1 (N=5)** |
 
 Raise `--min-consensus` to trade coverage for confidence depending on tolerance for false positives in downstream blocking.
@@ -56,12 +56,12 @@ Sorted by `valid_iocs`. `unique_to_source` counts IOCs no other feed reports —
 
 | Source | Valid IOCs | Unique | Overlap % | Notes |
 |---|---:|---:|---:|---|
-| The_Block_List_Project_Fraud | 256,184 | 236,800 | 7.6 % | Fraud-focused, highly differentiated |
-| Phishing_Army | 150,661 | 18,519 | 87.7 % | Re-aggregator; corroborates others |
-| CERT_Polska | 131,941 | 293 | 99.8 % | Polish CERT; mostly overlaps |
-| StopForumSpam_ToxicDomains | 87,482 | 87,453 | 0.0 % | Forum-spam domains, niche |
-| KADhosts | 61,435 | 27,768 | 54.8 % | Mixed phishing + ads |
-| Redflag | 45,020 | 45,003 | 0.0 % | FR phishing focus |
+| The_Block_List_Project_Fraud | 256,184 | 237,581 | 7.3 % | Fraud-focused, highly differentiated |
+| Phishing_Army | 150,869 | 18,648 | 87.6 % | Re-aggregator; corroborates others |
+| CERT_Polska | 131,919 | 147 | 99.9 % | Polish CERT; mostly overlaps |
+| StopForumSpam_ToxicDomains | 87,486 | 87,457 | 0.0 % | Forum-spam domains, niche |
+| KADhosts | 61,852 | 27,975 | 54.8 % | Mixed phishing + ads |
+| Redflag | 45,034 | 45,017 | 0.0 % | FR phishing focus |
 | Miroslav_Stampar | 18,146 | 18,116 | 0.2 % | Maltrail blackbook |
 | DandelionSprout | 11,686 | 11,634 | 0.4 % | Anti-malware filter list |
 | GlobalAntiScamOrg | 11,193 | 11,190 | 0.0 % | Scam-specific, unique angle |
@@ -71,7 +71,7 @@ Sorted by `valid_iocs`. `unique_to_source` counts IOCs no other feed reports —
 | The_Block_List_Project_Ransomware | 1,904 | 1,904 | 0.0 % | Ransomware-only |
 | Mitchell_Krog | 1,384 | 1,370 | 1.0 % | Badd-Boyz-Hosts |
 | MetaMask | 1,071 | 1,062 | 0.8 % | Crypto-phishing wallets |
-| OpenPhish | 292 | 11 | 96.2 % | Live phishing, very fresh |
+| OpenPhish | 290 | 5 | 98.3 % | Live phishing, very fresh |
 | QuidsUp | 125 | 109 | 12.8 % | Small malware list |
 | USOM | 0 | 0 | 0.0 % | Turkish CERT — massive, mostly long-tail |
 | ThreatFox | 0 | 0 | 0.0 % | abuse.ch malware C2 — high value |
@@ -84,14 +84,14 @@ The 33 strict FPs excluded from `consolidated.hosts` are dominated by widely-use
 | Domain | Tranco rank | Reported by |
 |---|---:|---|
 | myshopify.com | 297 | GlobalAntiScamOrg |
-| sportybet.com | 1401 | StopForumSpam_ToxicDomains |
-| vkontakte.ru | 1556 | Phishing_Army |
-| bookmark.xxx | 1818 | Hexxium_Creations |
-| us.com | 1943 | GlobalAntiScamOrg |
+| sportybet.com | 1407 | StopForumSpam_ToxicDomains |
+| vkontakte.ru | 1550 | Phishing_Army |
+| bookmark.xxx | 1904 | Hexxium_Creations |
+| us.com | 1909 | GlobalAntiScamOrg |
 
-The full review list (`false_positives.csv`, 1,782 entries) also includes lower-popularity domains that **are not** excluded automatically — review and extend `whitelist.txt` as needed.
+The full review list (`false_positives.csv`, 1,773 entries) also includes lower-popularity domains that **are not** excluded automatically — review and extend `whitelist.txt` as needed.
 
-<sub>Auto-generated from `output/last_run.json` at 2026-12-10 22:15:03 UTC. Do not edit this section by hand.</sub>
+<sub>Auto-generated from `output/last_run.json` at 2026-12-11 23:08:08 UTC. Do not edit this section by hand.</sub>
 <!-- END AUTO-KPI -->
 
 ## Download the daily feed
