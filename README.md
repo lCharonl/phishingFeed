@@ -31,10 +31,10 @@ Numbers from the latest run committed in `output/` (run on **2026-12-16**, defau
 | Metric | Value |
 |---|---:|
 | Sources monitored | **20** |
-| Unique IOCs aggregated | **617,386** |
-| Entries in `consolidated.hosts` | **617,353** |
+| Unique IOCs aggregated | **617,701** |
+| Entries in `consolidated.hosts` | **617,668** |
 | Strict false positives excluded (Tranco top 10,000 + whitelist) | **33** |
-| FP review candidates reported (any Tranco rank) | **1,775** |
+| FP review candidates reported (any Tranco rank) | **1,774** |
 
 ### Consensus distribution
 
@@ -42,10 +42,10 @@ How many sources independently report each IOC. Most threats are seen by a singl
 
 | Reported by | IOCs | Share | Cumulative if `--min-consensus = N` |
 |---|---:|---:|---:|
-| 1 source | 479,431 | 77.7 % | 617,386 (N=1) |
-| 2 sources | 100,311 | 16.2 % | **137,955 (N=2)** |
-| 3 sources | 37,599 | 6.1 % | **37,644 (N=3)** |
-| 4 sources | 44 | 0.0 % | **45 (N=4)** |
+| 1 source | 479,594 | 77.6 % | 617,701 (N=1) |
+| 2 sources | 100,869 | 16.3 % | **138,107 (N=2)** |
+| 3 sources | 37,192 | 6.0 % | **37,238 (N=3)** |
+| 4 sources | 45 | 0.0 % | **46 (N=4)** |
 | 5 sources | 1 | 0.0 % | **1 (N=5)** |
 
 Raise `--min-consensus` to trade coverage for confidence depending on tolerance for false positives in downstream blocking.
@@ -56,22 +56,22 @@ Sorted by `valid_iocs`. `unique_to_source` counts IOCs no other feed reports —
 
 | Source | Valid IOCs | Unique | Overlap % | Notes |
 |---|---:|---:|---:|---|
-| The_Block_List_Project_Fraud | 256,184 | 240,473 | 6.1 % | Fraud-focused, highly differentiated |
-| Phishing_Army | 150,295 | 18,466 | 87.7 % | Re-aggregator; corroborates others |
-| CERT_Polska | 131,764 | 217 | 99.8 % | Polish CERT; mostly overlaps |
-| StopForumSpam_ToxicDomains | 87,583 | 87,554 | 0.0 % | Forum-spam domains, niche |
-| KADhosts | 61,686 | 27,882 | 54.8 % | Mixed phishing + ads |
+| The_Block_List_Project_Fraud | 256,184 | 240,793 | 6.0 % | Fraud-focused, highly differentiated |
+| Phishing_Army | 150,303 | 18,321 | 87.8 % | Re-aggregator; corroborates others |
+| CERT_Polska | 131,822 | 381 | 99.7 % | Polish CERT; mostly overlaps |
+| StopForumSpam_ToxicDomains | 87,584 | 87,555 | 0.0 % | Forum-spam domains, niche |
+| KADhosts | 61,693 | 27,884 | 54.8 % | Mixed phishing + ads |
 | Redflag | 45,140 | 45,123 | 0.0 % | FR phishing focus |
-| Miroslav_Stampar | 18,146 | 18,116 | 0.2 % | Maltrail blackbook |
-| DandelionSprout | 11,686 | 11,634 | 0.4 % | Anti-malware filter list |
+| Miroslav_Stampar | 18,146 | 18,115 | 0.2 % | Maltrail blackbook |
+| DandelionSprout | 11,686 | 11,633 | 0.5 % | Anti-malware filter list |
 | GlobalAntiScamOrg | 11,193 | 11,190 | 0.0 % | Scam-specific, unique angle |
 | The_Block_List_Project_Scam | 8,527 | 8,275 | 3.0 % | Scam-focused |
-| Hexxium_Creations | 3,881 | 3,754 | 3.3 % | Curated malicious hosts |
+| Hexxium_Creations | 3,881 | 3,753 | 3.3 % | Curated malicious hosts |
 | FadeMind | 2,189 | 2,119 | 3.2 % | Hosts.extras risk list |
 | The_Block_List_Project_Ransomware | 1,904 | 1,904 | 0.0 % | Ransomware-only |
 | Mitchell_Krog | 1,384 | 1,370 | 1.0 % | Badd-Boyz-Hosts |
 | MetaMask | 1,071 | 1,062 | 0.8 % | Crypto-phishing wallets |
-| OpenPhish | 273 | 183 | 33.0 % | Live phishing, very fresh |
+| OpenPhish | 261 | 7 | 97.3 % | Live phishing, very fresh |
 | QuidsUp | 125 | 109 | 12.8 % | Small malware list |
 | USOM | 0 | 0 | 0.0 % | Turkish CERT — massive, mostly long-tail |
 | ThreatFox | 0 | 0 | 0.0 % | abuse.ch malware C2 — high value |
@@ -89,9 +89,9 @@ The 33 strict FPs excluded from `consolidated.hosts` are dominated by widely-use
 | us.com | 1904 | GlobalAntiScamOrg |
 | exelator.com | 1919 | QuidsUp |
 
-The full review list (`false_positives.csv`, 1,775 entries) also includes lower-popularity domains that **are not** excluded automatically — review and extend `whitelist.txt` as needed.
+The full review list (`false_positives.csv`, 1,774 entries) also includes lower-popularity domains that **are not** excluded automatically — review and extend `whitelist.txt` as needed.
 
-<sub>Auto-generated from `output/last_run.json` at 2026-12-16 02:06:28 UTC. Do not edit this section by hand.</sub>
+<sub>Auto-generated from `output/last_run.json` at 2026-12-16 16:56:05 UTC. Do not edit this section by hand.</sub>
 <!-- END AUTO-KPI -->
 
 ## Download the daily feed
