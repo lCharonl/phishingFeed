@@ -24,17 +24,17 @@ The output answers questions like:
 
 <!-- BEGIN AUTO-KPI -->
 
-Numbers from the latest run committed in `output/` (run on **2026-12-18**, default parameters: `--min-consensus 1 --fp-threshold 10000`).
+Numbers from the latest run committed in `output/` (run on **2026-12-19**, default parameters: `--min-consensus 1 --fp-threshold 10000`).
 
 ### Volume
 
 | Metric | Value |
 |---|---:|
 | Sources monitored | **20** |
-| Unique IOCs aggregated | **619,767** |
-| Entries in `consolidated.hosts` | **619,734** |
+| Unique IOCs aggregated | **619,363** |
+| Entries in `consolidated.hosts` | **619,330** |
 | Strict false positives excluded (Tranco top 10,000 + whitelist) | **33** |
-| FP review candidates reported (any Tranco rank) | **1,771** |
+| FP review candidates reported (any Tranco rank) | **1,781** |
 
 ### Consensus distribution
 
@@ -42,10 +42,10 @@ How many sources independently report each IOC. Most threats are seen by a singl
 
 | Reported by | IOCs | Share | Cumulative if `--min-consensus = N` |
 |---|---:|---:|---:|
-| 1 source | 481,271 | 77.7 % | 619,767 (N=1) |
-| 2 sources | 102,886 | 16.6 % | **138,496 (N=2)** |
-| 3 sources | 35,562 | 5.7 % | **35,610 (N=3)** |
-| 4 sources | 47 | 0.0 % | **48 (N=4)** |
+| 1 source | 481,024 | 77.7 % | 619,363 (N=1) |
+| 2 sources | 103,986 | 16.8 % | **138,339 (N=2)** |
+| 3 sources | 34,303 | 5.5 % | **34,353 (N=3)** |
+| 4 sources | 49 | 0.0 % | **50 (N=4)** |
 | 5 sources | 1 | 0.0 % | **1 (N=5)** |
 
 Raise `--min-consensus` to trade coverage for confidence depending on tolerance for false positives in downstream blocking.
@@ -56,14 +56,14 @@ Sorted by `valid_iocs`. `unique_to_source` counts IOCs no other feed reports —
 
 | Source | Valid IOCs | Unique | Overlap % | Notes |
 |---|---:|---:|---:|---|
-| The_Block_List_Project_Fraud | 256,184 | 242,099 | 5.5 % | Fraud-focused, highly differentiated |
-| Phishing_Army | 151,247 | 18,870 | 87.5 % | Re-aggregator; corroborates others |
-| CERT_Polska | 132,314 | 199 | 99.8 % | Polish CERT; mostly overlaps |
-| StopForumSpam_ToxicDomains | 87,620 | 87,591 | 0.0 % | Forum-spam domains, niche |
-| KADhosts | 60,955 | 27,528 | 54.8 % | Mixed phishing + ads |
-| Redflag | 45,215 | 45,198 | 0.0 % | FR phishing focus |
+| The_Block_List_Project_Fraud | 256,184 | 242,887 | 5.2 % | Fraud-focused, highly differentiated |
+| Phishing_Army | 150,663 | 18,440 | 87.8 % | Re-aggregator; corroborates others |
+| CERT_Polska | 131,944 | 180 | 99.9 % | Polish CERT; mostly overlaps |
+| StopForumSpam_ToxicDomains | 87,625 | 87,596 | 0.0 % | Forum-spam domains, niche |
+| KADhosts | 59,932 | 27,025 | 54.9 % | Mixed phishing + ads |
+| Redflag | 45,296 | 45,279 | 0.0 % | FR phishing focus |
 | Miroslav_Stampar | 18,146 | 18,116 | 0.2 % | Maltrail blackbook |
-| DandelionSprout | 11,686 | 11,634 | 0.4 % | Anti-malware filter list |
+| DandelionSprout | 11,754 | 11,702 | 0.4 % | Anti-malware filter list |
 | GlobalAntiScamOrg | 11,193 | 11,190 | 0.0 % | Scam-specific, unique angle |
 | The_Block_List_Project_Scam | 8,527 | 8,275 | 3.0 % | Scam-focused |
 | Hexxium_Creations | 3,881 | 3,754 | 3.3 % | Curated malicious hosts |
@@ -71,7 +71,7 @@ Sorted by `valid_iocs`. `unique_to_source` counts IOCs no other feed reports —
 | The_Block_List_Project_Ransomware | 1,904 | 1,904 | 0.0 % | Ransomware-only |
 | Mitchell_Krog | 1,384 | 1,370 | 1.0 % | Badd-Boyz-Hosts |
 | MetaMask | 1,071 | 1,062 | 0.8 % | Crypto-phishing wallets |
-| OpenPhish | 281 | 253 | 10.0 % | Live phishing, very fresh |
+| OpenPhish | 288 | 16 | 94.4 % | Live phishing, very fresh |
 | QuidsUp | 125 | 109 | 12.8 % | Small malware list |
 | USOM | 0 | 0 | 0.0 % | Turkish CERT — massive, mostly long-tail |
 | ThreatFox | 0 | 0 | 0.0 % | abuse.ch malware C2 — high value |
@@ -83,15 +83,15 @@ The 33 strict FPs excluded from `consolidated.hosts` are dominated by widely-use
 
 | Domain | Tranco rank | Reported by |
 |---|---:|---|
-| linktr.ee | 273 | OpenPhish |
-| myshopify.com | 293 | GlobalAntiScamOrg |
+| linktr.ee | 275 | OpenPhish |
+| myshopify.com | 292 | GlobalAntiScamOrg |
 | sportybet.com | 1409 | StopForumSpam_ToxicDomains |
-| vkontakte.ru | 1804 | Phishing_Army |
-| exelator.com | 1897 | QuidsUp |
+| vkontakte.ru | 1803 | Phishing_Army |
+| exelator.com | 1898 | QuidsUp |
 
-The full review list (`false_positives.csv`, 1,771 entries) also includes lower-popularity domains that **are not** excluded automatically — review and extend `whitelist.txt` as needed.
+The full review list (`false_positives.csv`, 1,781 entries) also includes lower-popularity domains that **are not** excluded automatically — review and extend `whitelist.txt` as needed.
 
-<sub>Auto-generated from `output/last_run.json` at 2026-12-18 12:20:40 UTC. Do not edit this section by hand.</sub>
+<sub>Auto-generated from `output/last_run.json` at 2026-12-19 11:44:56 UTC. Do not edit this section by hand.</sub>
 <!-- END AUTO-KPI -->
 
 ## Download the daily feed
