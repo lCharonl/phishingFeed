@@ -24,17 +24,17 @@ The output answers questions like:
 
 <!-- BEGIN AUTO-KPI -->
 
-Numbers from the latest run committed in `output/` (run on **2026-12-25**, default parameters: `--min-consensus 1 --fp-threshold 10000`).
+Numbers from the latest run committed in `output/` (run on **2026-12-26**, default parameters: `--min-consensus 1 --fp-threshold 10000`).
 
 ### Volume
 
 | Metric | Value |
 |---|---:|
 | Sources monitored | **20** |
-| Unique IOCs aggregated | **600,988** |
-| Entries in `consolidated.hosts` | **600,956** |
-| Strict false positives excluded (Tranco top 10,000 + whitelist) | **32** |
-| FP review candidates reported (any Tranco rank) | **1,711** |
+| Unique IOCs aggregated | **618,503** |
+| Entries in `consolidated.hosts` | **618,470** |
+| Strict false positives excluded (Tranco top 10,000 + whitelist) | **33** |
+| FP review candidates reported (any Tranco rank) | **1,763** |
 
 ### Consensus distribution
 
@@ -42,10 +42,10 @@ How many sources independently report each IOC. Most threats are seen by a singl
 
 | Reported by | IOCs | Share | Cumulative if `--min-consensus = N` |
 |---|---:|---:|---:|
-| 1 source | 568,314 | 94.6 % | 600,988 (N=1) |
-| 2 sources | 32,550 | 5.4 % | **32,674 (N=2)** |
-| 3 sources | 115 | 0.0 % | **124 (N=3)** |
-| 4 sources | 8 | 0.0 % | **9 (N=4)** |
+| 1 source | 482,303 | 78.0 % | 618,503 (N=1) |
+| 2 sources | 110,523 | 17.9 % | **136,200 (N=2)** |
+| 3 sources | 25,621 | 4.1 % | **25,677 (N=3)** |
+| 4 sources | 55 | 0.0 % | **56 (N=4)** |
 | 5 sources | 1 | 0.0 % | **1 (N=5)** |
 
 Raise `--min-consensus` to trade coverage for confidence depending on tolerance for false positives in downstream blocking.
@@ -56,42 +56,42 @@ Sorted by `valid_iocs`. `unique_to_source` counts IOCs no other feed reports —
 
 | Source | Valid IOCs | Unique | Overlap % | Notes |
 |---|---:|---:|---:|---|
-| The_Block_List_Project_Fraud | 256,184 | 247,669 | 3.3 % | Fraud-focused, highly differentiated |
-| CERT_Polska | 130,149 | 103,565 | 20.4 % | Polish CERT; mostly overlaps |
-| StopForumSpam_ToxicDomains | 87,743 | 87,715 | 0.0 % | Forum-spam domains, niche |
-| KADhosts | 53,865 | 24,103 | 55.3 % | Mixed phishing + ads |
-| Redflag | 45,422 | 45,406 | 0.0 % | FR phishing focus |
+| The_Block_List_Project_Fraud | 256,184 | 248,165 | 3.1 % | Fraud-focused, highly differentiated |
+| Phishing_Army | 147,522 | 17,434 | 88.2 % | Re-aggregator; corroborates others |
+| CERT_Polska | 129,907 | 176 | 99.9 % | Polish CERT; mostly overlaps |
+| StopForumSpam_ToxicDomains | 87,749 | 87,719 | 0.0 % | Forum-spam domains, niche |
+| KADhosts | 53,218 | 23,675 | 55.5 % | Mixed phishing + ads |
+| Redflag | 45,430 | 45,413 | 0.0 % | FR phishing focus |
 | Miroslav_Stampar | 18,145 | 18,115 | 0.2 % | Maltrail blackbook |
 | DandelionSprout | 11,754 | 11,702 | 0.4 % | Anti-malware filter list |
 | GlobalAntiScamOrg | 11,193 | 11,190 | 0.0 % | Scam-specific, unique angle |
 | The_Block_List_Project_Scam | 8,527 | 8,275 | 3.0 % | Scam-focused |
-| Hexxium_Creations | 3,881 | 3,755 | 3.2 % | Curated malicious hosts |
+| Hexxium_Creations | 3,881 | 3,754 | 3.3 % | Curated malicious hosts |
 | FadeMind | 2,189 | 2,119 | 3.2 % | Hosts.extras risk list |
 | The_Block_List_Project_Ransomware | 1,904 | 1,904 | 0.0 % | Ransomware-only |
 | Mitchell_Krog | 1,384 | 1,370 | 1.0 % | Badd-Boyz-Hosts |
 | MetaMask | 1,071 | 1,062 | 0.8 % | Crypto-phishing wallets |
-| OpenPhish | 260 | 255 | 1.9 % | Live phishing, very fresh |
+| OpenPhish | 254 | 121 | 52.4 % | Live phishing, very fresh |
 | QuidsUp | 125 | 109 | 12.8 % | Small malware list |
 | USOM | 0 | 0 | 0.0 % | Turkish CERT — massive, mostly long-tail |
-| Phishing_Army | 0 | 0 | 0.0 % | Re-aggregator; corroborates others |
 | ThreatFox | 0 | 0 | 0.0 % | abuse.ch malware C2 — high value |
 | Abuse.ch | 0 | 0 | 0.0 % | URLhaus active hosts |
 
 ### False positives intercepted
 
-The 32 strict FPs excluded from `consolidated.hosts` are dominated by widely-used platforms incorrectly flagged in one feed. A sample of what gets caught:
+The 33 strict FPs excluded from `consolidated.hosts` are dominated by widely-used platforms incorrectly flagged in one feed. A sample of what gets caught:
 
 | Domain | Tranco rank | Reported by |
 |---|---:|---|
 | myshopify.com | 293 | GlobalAntiScamOrg |
-| sportybet.com | 1401 | StopForumSpam_ToxicDomains |
-| exelator.com | 1905 | QuidsUp |
-| us.com | 1930 | GlobalAntiScamOrg |
-| mgid.com | 2225 | KADhosts;The_Block_List_Project_Fraud |
+| sportybet.com | 1406 | StopForumSpam_ToxicDomains |
+| vkontakte.ru | 1716 | Phishing_Army |
+| exelator.com | 1908 | QuidsUp |
+| us.com | 1936 | GlobalAntiScamOrg |
 
-The full review list (`false_positives.csv`, 1,711 entries) also includes lower-popularity domains that **are not** excluded automatically — review and extend `whitelist.txt` as needed.
+The full review list (`false_positives.csv`, 1,763 entries) also includes lower-popularity domains that **are not** excluded automatically — review and extend `whitelist.txt` as needed.
 
-<sub>Auto-generated from `output/last_run.json` at 2026-12-25 13:26:00 UTC. Do not edit this section by hand.</sub>
+<sub>Auto-generated from `output/last_run.json` at 2026-12-26 12:43:54 UTC. Do not edit this section by hand.</sub>
 <!-- END AUTO-KPI -->
 
 ## Download the daily feed
